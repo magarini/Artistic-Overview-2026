@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gathering of Self, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view" tabindex="0" aria-label="The Gathering of Self: collage of 2026, from February to December">
+  <div id="stage">
+    <h1>The Gathering of Self <small>2026</small></h1>
+    <svg id="board" role="group" aria-label="Timeline with cutouts"></svg>
+  </div>
+</main>
+<nav id="bar" aria-label="Moments" inert>
+  <button id="prev" type="button">Previous</button>
+  <div id="moment-text" aria-live="polite">
+    <p id="moment-name"></p>
+    <p id="moment-note"></p>
+  </div>
+  <button id="whole" type="button">Whole year</button>
+  <button id="next" type="button">Next</button>
+</nav>
+<script src="pieces.js"></script>
+<script src="collage.js"></script>
+</body>
+</html>
