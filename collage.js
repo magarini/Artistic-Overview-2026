@@ -18,7 +18,7 @@
     september:    { from: [731, 300], to: [862, 450], grow: 1.25, dot: [850, 425], label: [863, 431] },
     mozilla:      { from: [940, 701], to: [1366, 656], grow: 1.4, dot: [1675, 618], label: [1662, 624, 'end'] },
     october:      { from: [665, 648], to: [846, 716], grow: 1.5, dot: [846, 690], label: [859, 696] },
-    february:     { from: [422, 652], to: [14, 131], grow: 1, dot: [350, 100], label: [18, 106] }
+    february:     { from: [422, 652], to: [14, 153], grow: .9, dot: [350, 122], label: [18, 128] }
   };
   // Pieces given their own place inside a group: top left corner, same units as `to`.
   const PLACE = {
