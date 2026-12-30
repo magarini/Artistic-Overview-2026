@@ -7,73 +7,81 @@
   // dot: its point on the line. label: [x, y, month, words, anchor]. Dot and label move with the group.
   // Later groups lie on top of earlier ones where they overlap.
   const GROUPS = {
-    breathing:    { from: [64, 439], to: [14, 388], grow: 1.29, dot: [352, 370], label: [339, 376, 'March 2026', 'Breathing Pixels', 'end'] },
-    june:         { from: [120, 162], to: [455, 490], grow: 1.27, dot: [447, 476], label: [460, 482, 'June 2026', 'website development'] },
-    april:        { from: [165, 606], to: [14, 604], grow: 1.4, dot: [424, 600], label: [402, 606, 'April 2026', 'workshop', 'end'] },
-    illustration: { from: [353, 392], to: [455, 344], grow: 1.35, dot: [447, 340], label: [460, 345, '', 'focus on illustration'] },
-    internet:     { from: [621, 95], to: [628, 22], grow: 1.5, dot: [764, 301], label: [774, 292, '', 'worrying about the internet'] },
-    july:         { from: [444, 176], to: [380, 108], grow: 1.38, dot: [466, 301], label: [477, 292, 'July 2026', 'website design & development'] },
-    august:       { from: [2000, 100], to: [928, 48], grow: 1.05, dot: [1282, 303], label: [1270, 292, 'August 2026', 'The Reverse Centaur’s Guide', 'end'] },
-    school:       { from: [2900, 100], to: [976, 317], grow: 1, dot: [958, 308], label: [1070, 356, '', 'LAN Party Summer School'] },
-    november:     { from: [1065, 276], to: [1262, 26], grow: 1.65, dot: [1675, 404], label: [1662, 410, 'November 2026', 'workshop', 'end'] },
-    december:     { from: [1500, 100], to: [1412, 52], grow: 1.04, dot: [1680, 35], label: [1667, 41, 'December 2026', 'pillow for a friend', 'end'] },
-    september:    { from: [731, 300], to: [862, 450], grow: 1.75, dot: [850, 435], label: [863, 441, 'September 2026', 'exhibition - game showcase'] },
-    mozilla:      { from: [940, 701], to: [1366, 656], grow: 1.4, dot: [1675, 626], label: [1662, 631, '', 'Mozilla Festival', 'end'] },
-    october:      { from: [665, 648], to: [846, 716], grow: 1.5, dot: [846, 702], label: [859, 708, 'October 2026', 'eight hours / net art'] },
-    february:     { from: [422, 652], to: [14, 112], grow: 1.14, dot: [350, 94], label: [18, 100, 'February 2026', 'Magic the gathering of self'] }
+    breathing:    { from: [64, 439], to: [14, 388], grow: 1.29, dot: [352, 351], label: [339, 357, 'end'] },
+    april:        { from: [165, 606], to: [14, 604], grow: 1.4, dot: [424, 585], label: [402, 591, 'end'] },
+    illustration: { from: [353, 392], to: [465, 332], grow: 1.7, dot: [447, 325], label: [460, 331] },
+    internet:     { from: [621, 95], to: [456, 26], grow: 1.6, dot: [545, 301], label: [555, 275] },
+    august:       { from: [2000, 100], to: [928, 48], grow: 1.05, dot: [1288, 303], label: [1278, 275, 'end'] },
+    school:       { from: [2900, 100], to: [1000, 317], grow: 1, dot: [982, 308], label: [1094, 346] },
+    november:     { from: [1065, 276], to: [1262, 26], grow: 1.4, dot: [1675, 404], label: [1662, 410, 'end'] },
+    december:     { from: [1500, 100], to: [1412, 52], grow: 1.04, dot: [1680, 35], label: [1667, 41, 'end'] },
+    september:    { from: [731, 300], to: [862, 450], grow: 1.25, dot: [850, 425], label: [863, 431] },
+    mozilla:      { from: [940, 701], to: [1366, 656], grow: 1.4, dot: [1675, 618], label: [1662, 624, 'end'] },
+    october:      { from: [665, 648], to: [846, 716], grow: 1.5, dot: [846, 690], label: [859, 696] },
+    february:     { from: [422, 652], to: [14, 131], grow: 1, dot: [350, 100], label: [18, 106] }
   };
   // Pieces given their own place inside a group: top left corner, same units as `to`.
   const PLACE = {
     'breathing-pixels': [14, 386], 'breathing-pixels-laptop': [136, 472], 'breathing-pixels-clouds': [14, 494],
     'long-live-the-web': [14, 604], 'local-network': [482, 676], 'workshop-people': [222, 614], 'workshop-table': [366, 668], 'global-network': [588, 748], 'workshop-pair': [240, 748],
-    'girl-and-dog': [455, 356], 'egg-thought': [491, 338], 'its-time': [520, 350], 'who-is-hungry': [597, 334], 'lizard-dancer': [672, 330], 'im-not-afraid': [739, 333], 'fishing-rod': [812, 336], 'red-shelter': [702, 455], 'under-water': [745, 520],
-    'how-to-navigate': [862, 450], 'player-headphones': [1100, 448], 'playground': [1276, 452], 'players-pair': [900, 537], 'game-showcase': [1196, 562],
-    'ai-confession': [1518, 448],
+    'girl-and-dog': [465, 372], 'egg-thought': [514, 344], 'its-time': [548, 352], 'who-is-hungry': [652, 340], 'lizard-dancer': [740, 338], 'im-not-afraid': [465, 500], 'on-the-bench': [804, 488], 'fire-horse': [834, 332],
+    'red-shelter': [570, 505], 'fishing-rod': [798, 600], 'leaping-dogs': [704, 498], 'red-tangle': [704, 560], 'under-water': [574, 592], 'all-day-sitting': [688, 622],
+    'how-to-navigate': [862, 447], 'local-group-poster': [1022, 448], 'game-shelter': [1106, 458], 'player-headphones': [1226, 450], 'playground': [1348, 449],
+    'players-pair': [866, 562], 'game-devil-card': [998, 582], 'game-sun-card': [1122, 565], 'game-support-system': [1184, 566], 'game-showcase': [1286, 562], 'game-magenta-rain': [1396, 562],
+    'ai-confession': [1518, 452],
     'hello-stranger': [846, 716], 'day-wheel': [1252, 722], 'artist-worker': [848, 804], 'colour-wheel': [1140, 780],
-    'time-left': [1016, 718], 'new-plan': [1150, 718], 'blob': [984, 784],
-    'are-websites-dead': [628, 22], 'platforms-notes': [772, 24], 'anti-ux-map': [764, 204], 'ai-panic-text': [812, 212], 'token-text': [856, 202],
+    'time-left': [1016, 718], 'new-plan': [1150, 718], 'blob': [984, 784], 'game-plans': [1290, 778],
+    'are-websites-dead': [456, 26], 'platforms-notes': [587.56, 26], 'digital-world': [828.6, 60.96], 'future-interface': [747.64, 27.84], 'anti-ux-map': [760.52, 94.08], 'ai-panic-text': [801, 121.68], 'token-text': [762.36, 180.56],
     'reverse-centaur': [924, 50], 'human-in-the-loop': [1035, 48], 'accountability-sink': [1140, 60],
-    'drawing-together': [1296, 222], 'take-back-the-time': [1262, 26], 'box-head': [1446, 250], 'workshop-text': [1534, 218],
-    'pillow-chair': [1412, 52], 'pillow-paw': [1514, 60]
+    'take-back-the-time': [1266, 26], 'workshop-above': [1280, 188], 'workshop-room': [1488, 201],
+    'drawing-together': [1318, 279], 'box-head': [1474, 274], 'workshop-text': [1564, 270],
+    'pillow-chair': [1412, 52], 'pillow-paw': [1514, 68]
   };
   // The timeline: one wave from February (top left) to December (top right).
   // A name is that group's dot; the points between only shape the curve,
   // and move with a group when they start with its name.
-  const LINE = ['february', [366, 230], 'breathing', ['april', 374, 490], ['april', 408, 575], 'april', 'june', [437, 405], 'illustration', 'july', ['july', 620, 306], 'internet', ['internet', 860, 306], 'school', ['august', 1110, 309], 'august', ['school', 1288, 356], ['school', 1200, 404], ['school', 1000, 413], 'september', [838, 570], 'october', [885, 792], [1080, 806], [1330, 780], [1560, 735], 'mozilla', [1688, 520], 'november', ['december', 1690, 220], 'december'];
+  const LINE = ['february', [366, 230], 'breathing', ['april', 374, 490], ['april', 408, 575], 'april', [446, 463], [437, 405], 'illustration', 'internet', ['internet', 620, 306], ['internet', 860, 306], 'school', ['august', 1110, 309], 'august', ['school', 1288, 356], ['school', 1200, 400], ['school', 1000, 408], 'september', [838, 570], 'october', [885, 792], [1080, 806], [1330, 780], [1560, 735], 'mozilla', [1688, 520], 'november', ['december', 1690, 220], 'december'];
 
-  // The moments in the order the line passes them; previous and next follow this.
-  const NAMES = {
-    february: 'February, Magic the gathering of self',
-    breathing: 'March, Breathing Pixels',
-    april: 'April, Long Live the Web',
-    june: 'June, XX00',
-    illustration: 'Focus on illustration',
-    july: 'July, Studio Karasa',
-    internet: 'Worrying about the internet',
-    school: 'July, LAN Party Summer School',
-    august: 'August, reading Cory Doctorow and feeling better about AI panic',
-    september: 'September, Falling from Clouds',
-    october: 'October, eight hours',
-    mozilla: 'Mozilla Festival',
-    november: 'November, Take Back the Time',
-    december: 'December, pillow for a friend'
+  // Month, title and type of every moment, in the order the line passes them;
+  // previous and next follow this. An empty month gives a smaller dot and no date.
+  const ENTRIES = {
+    february: ['February 2026', 'Magic the gathering of self', 'card design'],
+    breathing: ['March 2026', 'Breathing Pixels', 'interactive poems'],
+    april: ['April 2026', 'Long Live the Web', 'workshop'],
+    illustration: ['', 'Focus on illustration', 'online course'],
+    internet: ['July 2026', 'Worrying about the internet', 'writing & mapping'],
+    school: ['', 'LAN Party Summer School', 'webinar series'],
+    august: ['August 2026', 'The Reverse Centaur’s Guide', 'book'],
+    september: ['September 2026', 'Falling from Clouds', 'game showcase'],
+    october: ['October 2026', 'Eight Hours', 'net art'],
+    mozilla: ['', 'Mozilla Festival', 'festival visit'],
+    november: ['November 2026', 'Take Back the Time', 'workshop'],
+    december: ['December 2026', 'Pillow for a friend', 'handmade gift']
   };
+  const NAMES = Object.fromEntries(Object.entries(ENTRIES).map(([k, [month, title, type]]) => [k, `${month ? month + ', ' : ''}${title} (${type})`]));
   // A sentence shown under the name when zoomed in.
   const NOTES = {
     february: 'Creating my own MTG cards from my inner demons & healing process.',
     breathing: 'A collection of interactive poems you explore with the position of your nose. An older piece, now published in Remediate mag.',
-    april: 'A workshop I cohosted at Klif about the internet & how to make websites.',
-    june: 'Website development for an architect’s portfolio.',
-    illustration: 'I took an illustration course on Domestika & started experimenting more with my personal style.',
-    july: 'Design, development & full accessibility audit of an architect’s portfolio.',
+    april: 'Something is wrong with the internet & we all feel it. A three-day collective manifesto & workshop we cohosted as Klif with Iliana Papadopoulou & Alexandra Olympia Peristeraki, supported by SOFTER, to name that feeling together, map our digital lives, draft the principles we refuse to live without online & build webpages from scratch.',
+    illustration: 'I made illustration a bigger part of my practice this year & let myself explore more.',
     internet: 'I tried to self-regulate my anxiety by writing & mapping the current state of the internet.',
     school: 'An online summer school about video game art that I attended.',
-    september: 'Game showcase at an exhibition with Local Group at Klif.',
-    october: 'Net art on productivity & existential anxiety.',
+    august: 'I read The Reverse Centaur’s Guide to Life After AI by Cory Doctorow & felt a lot better about AI panic.',
+    september: 'A first-person exploration game that follows a heroine’s journey through healing & self-discovery. Instead of defeating enemies, she looks for shelter, support & community. Shown at an exhibition with Local Group at Klif. Poster by Local Group.',
+    october: 'A reflection on the struggles of a creative worker trying to create time for their own art, on existential anxiety & the nature of time & desire. In a series of episodes, free time is investigated, measured, optimized & deconstructed. I made it to satirize myself & gain some distance from my attempts to optimize my time.',
     mozilla: 'I attended the festival & got inspired by the people & organizations that participated.',
-    november: 'A workshop I facilitated at Klif about timekeeping & creating your own calendar.'
+    november: 'How do we measure time & how do we experience it? An art workshop I facilitated at Klif about time & our own rhythms, for people who draw or haven’t in years. We drew, wrote & played with different materials to make the calendar of the future, or simply of 2027.',
+    december: 'I made a pillow for a friend & tried to level up my pillow-making skills, with more complicated shapes & connections.'
   };
-  const ORDER = Object.keys(NAMES);
+  // Pieces that can be opened online: a link shown when zoomed in.
+  const LINKS = {
+    breathing: ['Open Breathing Pixels', 'https://magarini.github.io/nosePoems/'],
+    april: ['Open Long Live the Web', 'https://long-live-the-web.github.io/weaving-webs-of-wonder/'],
+    september: ['Open Falling from Clouds', 'https://magarini.itch.io/falling-from-clouds-11'],
+    october: ['Open Eight Hours', 'https://magarini.github.io/EightHours/']
+  };
+  const ORDER = Object.keys(ENTRIES);
 
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs, parent) => {
@@ -113,11 +121,12 @@
       el('path', { d: p.cut, class: 'paper' }, move);
       el('image', { href: `cutouts/${p.name}.webp`, x, y, width, height, preserveAspectRatio: 'none', 'clip-path': `url(#cut-${p.name})` }, move);
     }
-    const [, , month, words, anchor = 'start'] = g.label;
+    const [month, title, type] = ENTRIES[name], anchor = g.label[2] || 'start';
     g.point = el('circle', { class: month ? 'dot' : 'dot small' }, dots);
     g.text = el('text', { 'text-anchor': anchor }, g.tag);
     if (month) el('tspan', { class: 'month' }, g.text).textContent = month;
-    el('tspan', month ? { dx: 8 } : {}, g.text).textContent = words;
+    el('tspan', month ? { class: 'name', dx: 8 } : { class: 'name' }, g.text).textContent = title;
+    el('tspan', { x: 0, dy: 16 }, g.text).textContent = type;
   }
 
   const smooth = pts => pts.reduce((d, b, i) => {
@@ -135,7 +144,7 @@
     const sx = W / AREA.w, sy = H / AREA.h, fit = Math.min(sx, sy);
     const s = sx > sy ? fit * Math.min(1.04, Math.sqrt(sx / sy)) : fit; // spare room in one direction becomes size, not gaps
     const place = ([x, y]) => [(x - AREA.x) * sx, (y - AREA.y) * sy];
-    stage.style.setProperty('--title', Math.max(18, 31 * fit) + 'px');
+    stage.style.setProperty('--title', Math.max(18, 29 * fit) + 'px');
     for (const g of Object.values(GROUPS)) {
       const p = g.node.getBBox(), w = p.width * s, h = p.height * s;
       const [X, Y] = place([g.to[0] + p.x + p.width / 2, g.to[1] + p.y + p.height / 2]);
@@ -161,7 +170,7 @@
 
   // --- Zoom ---
   const bar = document.getElementById('bar');
-  const nameOut = document.getElementById('moment-name'), noteOut = document.getElementById('moment-note');
+  const nameOut = document.getElementById('moment-name'), noteOut = document.getElementById('moment-note'), linkOut = document.getElementById('moment-link');
   const prev = document.getElementById('prev'), next = document.getElementById('next');
   let current = null;
 
@@ -198,6 +207,9 @@
     const i = ORDER.indexOf(name);
     nameOut.textContent = NAMES[name];
     noteOut.textContent = NOTES[name] || '';
+    const [words, url] = LINKS[name] || [];
+    linkOut.hidden = !url;
+    if (url) { linkOut.textContent = words + ' ↗'; linkOut.href = url; linkOut.setAttribute('aria-label', words + ' (new tab)'); }
     prev.disabled = i === 0;
     next.disabled = i === ORDER.length - 1;
     bar.inert = false;
