@@ -7,7 +7,8 @@
   // dot: its point on the line. label: [x, y, month, words, anchor]. Dot and label move with the group.
   // Later groups lie on top of earlier ones where they overlap.
   const GROUPS = {
-    breathing:    { from: [64, 439], to: [14, 388], grow: 1.29, dot: [352, 351], label: [339, 357, 'end'] },
+    breathing:    { from: [64, 439], to: [14, 388], grow: 1.15, dot: [352, 351], label: [339, 357, 'end'] },
+    folder:       { from: [3100, 100], to: [349, 440], grow: 1, dot: [336, 408], label: [349, 413] },
     april:        { from: [165, 606], to: [14, 604], grow: 1.4, dot: [424, 585], label: [402, 591, 'end'] },
     illustration: { from: [353, 392], to: [465, 332], grow: 1.7, dot: [447, 325], label: [460, 331] },
     internet:     { from: [621, 95], to: [456, 26], grow: 1.6, dot: [545, 301], label: [555, 275] },
@@ -22,7 +23,7 @@
   };
   // Pieces given their own place inside a group: top left corner, same units as `to`.
   const PLACE = {
-    'breathing-pixels': [14, 386], 'breathing-pixels-laptop': [136, 472], 'breathing-pixels-clouds': [14, 494],
+    'breathing-pixels': [14, 386], 'breathing-pixels-laptop': [123, 463], 'breathing-pixels-clouds': [14, 482],
     'long-live-the-web': [14, 604], 'local-network': [482, 676], 'workshop-people': [222, 614], 'workshop-table': [366, 668], 'global-network': [588, 748], 'workshop-pair': [240, 748],
     'girl-and-dog': [465, 372], 'egg-thought': [514, 344], 'its-time': [548, 352], 'who-is-hungry': [652, 340], 'lizard-dancer': [740, 338], 'im-not-afraid': [465, 500], 'on-the-bench': [804, 488], 'fire-horse': [834, 332],
     'red-shelter': [570, 505], 'fishing-rod': [798, 600], 'leaping-dogs': [704, 498], 'red-tangle': [704, 560], 'under-water': [574, 592], 'all-day-sitting': [688, 622],
@@ -40,13 +41,14 @@
   // The timeline: one wave from February (top left) to December (top right).
   // A name is that group's dot; the points between only shape the curve,
   // and move with a group when they start with its name.
-  const LINE = ['february', [366, 230], 'breathing', ['april', 374, 490], ['april', 408, 575], 'april', [446, 463], [437, 405], 'illustration', 'internet', ['internet', 620, 306], ['internet', 860, 306], 'school', ['august', 1110, 309], 'august', ['school', 1288, 356], ['school', 1200, 400], ['school', 1000, 408], 'september', [838, 570], 'october', [885, 792], [1080, 806], [1330, 780], [1560, 735], 'mozilla', [1688, 520], 'november', ['december', 1690, 220], 'december'];
+  const LINE = ['february', [366, 230], 'breathing', 'folder', ['folder', 334, 488], ['april', 372, 552], 'april', [467, 490], [465, 400], 'illustration', 'internet', ['internet', 620, 306], ['internet', 860, 306], 'school', ['august', 1110, 309], 'august', ['school', 1288, 356], ['school', 1200, 400], ['school', 1000, 408], 'september', [838, 570], 'october', [885, 792], [1080, 806], [1330, 780], [1560, 735], 'mozilla', [1688, 520], 'november', ['december', 1690, 220], 'december'];
 
   // Month, title and type of every moment, in the order the line passes them;
   // previous and next follow this. An empty month gives a smaller dot and no date.
   const ENTRIES = {
     february: ['February 2026', 'Magic the gathering of self', 'card design'],
     breathing: ['March 2026', 'Breathing Pixels', 'interactive poems'],
+    folder: ['', 'Common folder', 'love letters'],
     april: ['April 2026', 'Long Live the Web', 'workshop'],
     illustration: ['', 'Focus on illustration', 'online course'],
     internet: ['July 2026', 'Worrying about the internet', 'writing & mapping'],
@@ -63,7 +65,8 @@
   const NOTES = {
     february: 'Creating my own MTG cards from my inner demons & healing process.',
     breathing: 'A collection of interactive poems you explore with the position of your nose. An older piece, now published in Remediate mag.',
-    april: 'Something is wrong with the internet & we all feel it. A three-day collective manifesto & workshop we cohosted as Klif with Iliana Papadopoulou & Alexandra Olympia Peristeraki, supported by SOFTER, to name that feeling together, map our digital lives, draft the principles we refuse to live without online & build webpages from scratch.',
+    folder: 'Excerpts from a writing archive I share with Ioanna Koutava. Our first public collaborative project, published in March on everyone is a girl, as part of the Love-letters collection curated by Jess Hewett.',
+    april: 'Something is wrong with the internet & we all feel it. A three-day collective manifesto & workshop we cohosted as Klif with Iliana Papadopoulou & Alexandra Olympia Peristeraki, supported by SOFTER, to name that feeling together, map our digital lives, draft the principles we refuse to live without online & build webpages from scratch. Poster by SOFTER.',
     illustration: 'I made illustration a bigger part of my practice this year & let myself explore more.',
     internet: 'I tried to self-regulate my anxiety by writing & mapping the current state of the internet.',
     school: 'An online summer school about video game art that I attended.',
@@ -77,6 +80,7 @@
   // Pieces that can be opened online: a link shown when zoomed in.
   const LINKS = {
     breathing: ['Open Breathing Pixels', 'https://magarini.github.io/nosePoems/'],
+    folder: ['Read Common folder', 'https://everyoneisagirl.substack.com/p/we-may-not-live-together-but-some'],
     april: ['Open Long Live the Web', 'https://long-live-the-web.github.io/weaving-webs-of-wonder/'],
     september: ['Open Falling from Clouds', 'https://magarini.itch.io/falling-from-clouds-11'],
     october: ['Open Eight Hours', 'https://magarini.github.io/EightHours/']
