@@ -64,7 +64,7 @@
   // A sentence shown under the name when zoomed in.
   const NOTES = {
     february: 'Creating my own MTG cards from my inner demons & healing process.',
-    breathing: 'A collection of interactive poems you explore with the position of your nose. An older piece, now published in Remediate mag.',
+    breathing: 'A collection of interactive poems you explore with the position of your nose. An older piece, now published in re-mediate litmag.',
     folder: 'Excerpts from a writing archive I share with Ioanna Koutava. Our first public collaborative project, published in March on everyone is a girl, as part of the Love-letters collection curated by Jess Hewett.',
     april: 'Something is wrong with the internet & we all feel it. A three-day collective manifesto & workshop we cohosted as Klif with Iliana Papadopoulou & Alexandra Olympia Peristeraki, supported by SOFTER, to name that feeling together, map our digital lives, draft the principles we refuse to live without online & build webpages from scratch. Poster by SOFTER.',
     illustration: 'I made illustration a bigger part of my practice this year & let myself explore more.',
